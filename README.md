@@ -1,10 +1,29 @@
-# CFA-Micro — M09
+# Chris FPGA Studio — M10
 
 Chris FPGA Studio's integrated FPGA simulation core with a formal, versioned
 CFA-Micro v1.0.0 hardware definition, configuration validation and portable
-JSON programming, bounded diagnostics, signal tracing and isolated verification.
+JSON programming, bounded diagnostics, signal tracing, isolated verification and a browser workbench.
 
 Run `npm test` with Node.js 20 or newer. No dependency installation required.
+
+## Launch the workbench
+
+From the repository root:
+
+```bash
+python3 -m http.server 8000
+```
+
+Open **http://localhost:8000/** in Chrome. The formal counter is preloaded
+and the simulator starts stopped at tick zero. Drive counter reset N0 to 1,
+Pulse CLK0, then drive N0 to 0. Use **Pulse** for manual counting or **Run /
+Stop** for bounded automatic ticks. The browser interface uses a dedicated
+module Web Worker and requires no backend or installation.
+
+Select a logic element to inspect its live LUT inputs, routes and lookup
+address. Toggle any of the 16 truth-table bits, type a hexadecimal or decimal
+value, or choose a logic-function preset. Changes remain a draft until Apply
+config is selected. Use Discard to restore active programming.
 
 ## CFA-Micro device and example
 
@@ -47,8 +66,9 @@ diagnostics and bounded traces, or `runVerification` from
 - [M07 — Integrated Simulation Engine](docs/specifications/CFA-M07-SPEC-001.md)
 - [M08 — Device and Configuration Validation](docs/specifications/CFA-M08-SPEC-001.md)
 - [M09 — Diagnostics and Verification](docs/specifications/CFA-M09-SPEC-001.md)
+- [M10 — Browser User Interface](docs/specifications/CFA-M10-SPEC-001.md)
 - [CFA-ADR-003 revision 2](docs/architecture/CFA-ADR-003.md)
 - [CFA-ADR-004 revision 2](docs/architecture/CFA-ADR-004.md)
 
-This remains a headless simulator with no background timers.
-Next milestone: M10 — Browser User Interface.
+The simulation core remains headless; automatic workbench execution uses
+cancellable one-tick requests. Next milestone: M11 — Project Persistence.

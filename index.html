@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Chris FPGA Studio</title>
+  <link rel="stylesheet" href="./src/ui/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">▦</span><div><h1>Chris FPGA Studio</h1><span id="device-name">CFA-Micro · loading</span></div></div>
+    <div class="header-state"><span class="status" id="status" role="status">Loading</span><span class="tick">Tick <strong id="tick">—</strong></span></div>
+  </header>
+  <main>
+    <section class="toolbar" aria-label="Simulation controls">
+      <div class="control-group">
+        <button id="run" class="primary" disabled><span aria-hidden="true">▶</span> Run</button>
+        <button id="stop" class="stop" disabled><span aria-hidden="true">■</span> Stop</button>
+        <button id="step" disabled>Step</button>
+        <button id="pulse" disabled>Pulse</button>
+        <button id="reset" disabled>Reset</button>
+      </div>
+      <div class="control-group clock-control">
+        <label for="clock-select">Clock</label><select id="clock-select" disabled></select>
+        <label for="speed">Rate</label><select id="speed"><option value="2">2 ticks/s</option><option value="4" selected>4 ticks/s</option><option value="8">8 ticks/s</option><option value="16">16 ticks/s</option><option value="32">32 ticks/s</option></select>
+      </div>
+      <div class="control-group configuration-controls">
+        <button id="apply-config" disabled>Apply config</button>
+        <button id="discard-config" disabled>Discard</button>
+        <button id="verify" disabled>Verify counter</button>
+      </div>
+    </section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section class="workspace">
+      <section class="panel fabric-panel" aria-labelledby="fabric-title">
+        <div class="panel-head"><div><h2 id="fabric-title">FPGA fabric</h2><span id="resource-count" class="subtle"></span></div><div class="legend" aria-label="Signal legend"><span class="value s0">0</span><span class="value s1">1</span><span class="value s2">X</span><span class="value s3">Z</span></div></div>
+        <div class="fabric-view" id="fabric" aria-label="FPGA fabric visualization"></div>
+        <div class="pins-head"><h3>Perimeter I/O</h3><div class="quick-reset"><span class="subtle">Counter reset (N0)</span><button id="reset-high" data-stimulus disabled>1</button><button id="reset-low" data-stimulus disabled>0</button></div></div>
+        <div id="pins" class="pin-grid"></div>
+      </section>
+      <aside class="panel inspector-panel" aria-labelledby="inspector-title">
+        <div class="panel-head"><div><h2 id="inspector-title">Resource inspector</h2><span id="draft-state" class="subtle">Active configuration</span></div></div>
+        <div class="inspector-selectors">
+          <label for="resource-type">Resource type</label><select id="resource-type"><option value="le">Logic element</option><option value="block">Logic block</option><option value="switch">Switch box</option><option value="connection">Connection box</option><option value="io">I/O block</option><option value="clock">Clock source</option></select>
+          <label for="resource-select">Resource</label><select id="resource-select"></select>
+        </div>
+        <div class="inspector-scroll"><div id="inspector-state" class="inspector-state"></div><div id="inspector-form"></div></div>
+      </aside>
+    </section>
+    <section class="analysis-grid">
+      <section class="panel waveform-panel" aria-labelledby="wave-title">
+        <div class="panel-head"><div><h2 id="wave-title">Signal trace</h2><span id="trace-info" class="subtle">Completed actions</span></div><div class="trace-actions"><select id="trace-select" aria-label="Signal to trace"></select><button id="trace-add" disabled>Add</button><button id="trace-clear" disabled>Clear</button><button id="trace-default" disabled>Defaults</button></div></div>
+        <div id="waveform" class="waveform" aria-label="Signal waveforms"></div>
+      </section>
+      <section class="panel diagnostic-panel" aria-labelledby="diagnostic-title">
+        <div class="panel-head"><h2 id="diagnostic-title">Diagnostics & verification</h2><span id="diagnostic-count" class="subtle"></span></div>
+        <div id="verification" class="verification"><span class="subtle">Counter verification not run</span></div>
+        <div id="diagnostics" class="diagnostics" role="log" aria-label="Simulation diagnostics"></div>
+      </section>
+    </section>
+  </main>
+  <footer>Chrisbot Labs <span>·</span> CFA-Micro <span>·</span> Local, headless simulation in a Web Worker</footer>
+  <noscript>JavaScript is required for the FPGA simulator.</noscript>
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>
