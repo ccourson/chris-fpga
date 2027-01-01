@@ -1,0 +1,1273 @@
+{
+  "format": "cfa-verification",
+  "schemaVersion": 1,
+  "name": "CFA-Micro four-bit counter",
+  "deviceId": "cfa-micro",
+  "deviceVersion": "1.0.0",
+  "steps": [
+    {
+      "action": "stimulus",
+      "stimuli": {
+        "N0": 1
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "action": "stimulus",
+      "stimuli": {
+        "N0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 1
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 0
+      }
+    },
+    {
+      "action": "step",
+      "clockUpdates": {
+        "CLK0": 1
+      },
+      "assertions": [
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "N1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "W1"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "pin",
+            "id": "S0"
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 0
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 1
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 2
+          },
+          "expected": 0
+        },
+        {
+          "signal": {
+            "kind": "register",
+            "id": "LB0",
+            "index": 3
+          },
+          "expected": 0
+        }
+      ]
+    }
+  ]
+}

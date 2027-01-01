@@ -1,0 +1,1728 @@
+{
+  "format": "cfa-verification-result",
+  "schemaVersion": 1,
+  "name": "CFA-Micro four-bit counter",
+  "deviceId": "cfa-micro",
+  "deviceVersion": "1.0.0",
+  "totalSteps": 35,
+  "completedSteps": 35,
+  "passed": true,
+  "assertions": [
+    {
+      "step": 1,
+      "index": 0,
+      "tick": 1,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 1,
+      "index": 1,
+      "tick": 1,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 1,
+      "index": 2,
+      "tick": 1,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 1,
+      "index": 3,
+      "tick": 1,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 1,
+      "index": 4,
+      "tick": 1,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 1,
+      "index": 5,
+      "tick": 1,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 1,
+      "index": 6,
+      "tick": 1,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 1,
+      "index": 7,
+      "tick": 1,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 4,
+      "index": 0,
+      "tick": 3,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 4,
+      "index": 1,
+      "tick": 3,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 4,
+      "index": 2,
+      "tick": 3,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 4,
+      "index": 3,
+      "tick": 3,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 4,
+      "index": 4,
+      "tick": 3,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 4,
+      "index": 5,
+      "tick": 3,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 4,
+      "index": 6,
+      "tick": 3,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 4,
+      "index": 7,
+      "tick": 3,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 6,
+      "index": 0,
+      "tick": 5,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 6,
+      "index": 1,
+      "tick": 5,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 6,
+      "index": 2,
+      "tick": 5,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 6,
+      "index": 3,
+      "tick": 5,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 6,
+      "index": 4,
+      "tick": 5,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 6,
+      "index": 5,
+      "tick": 5,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 6,
+      "index": 6,
+      "tick": 5,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 6,
+      "index": 7,
+      "tick": 5,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 8,
+      "index": 0,
+      "tick": 7,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 8,
+      "index": 1,
+      "tick": 7,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 8,
+      "index": 2,
+      "tick": 7,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 8,
+      "index": 3,
+      "tick": 7,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 8,
+      "index": 4,
+      "tick": 7,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 8,
+      "index": 5,
+      "tick": 7,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 8,
+      "index": 6,
+      "tick": 7,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 8,
+      "index": 7,
+      "tick": 7,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 10,
+      "index": 0,
+      "tick": 9,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 10,
+      "index": 1,
+      "tick": 9,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 10,
+      "index": 2,
+      "tick": 9,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 10,
+      "index": 3,
+      "tick": 9,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 10,
+      "index": 4,
+      "tick": 9,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 10,
+      "index": 5,
+      "tick": 9,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 10,
+      "index": 6,
+      "tick": 9,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 10,
+      "index": 7,
+      "tick": 9,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 12,
+      "index": 0,
+      "tick": 11,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 12,
+      "index": 1,
+      "tick": 11,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 12,
+      "index": 2,
+      "tick": 11,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 12,
+      "index": 3,
+      "tick": 11,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 12,
+      "index": 4,
+      "tick": 11,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 12,
+      "index": 5,
+      "tick": 11,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 12,
+      "index": 6,
+      "tick": 11,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 12,
+      "index": 7,
+      "tick": 11,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 14,
+      "index": 0,
+      "tick": 13,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 14,
+      "index": 1,
+      "tick": 13,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 14,
+      "index": 2,
+      "tick": 13,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 14,
+      "index": 3,
+      "tick": 13,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 14,
+      "index": 4,
+      "tick": 13,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 14,
+      "index": 5,
+      "tick": 13,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 14,
+      "index": 6,
+      "tick": 13,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 14,
+      "index": 7,
+      "tick": 13,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 16,
+      "index": 0,
+      "tick": 15,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 16,
+      "index": 1,
+      "tick": 15,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 16,
+      "index": 2,
+      "tick": 15,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 16,
+      "index": 3,
+      "tick": 15,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 16,
+      "index": 4,
+      "tick": 15,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 16,
+      "index": 5,
+      "tick": 15,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 16,
+      "index": 6,
+      "tick": 15,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 16,
+      "index": 7,
+      "tick": 15,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 18,
+      "index": 0,
+      "tick": 17,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 18,
+      "index": 1,
+      "tick": 17,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 18,
+      "index": 2,
+      "tick": 17,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 18,
+      "index": 3,
+      "tick": 17,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 18,
+      "index": 4,
+      "tick": 17,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 18,
+      "index": 5,
+      "tick": 17,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 18,
+      "index": 6,
+      "tick": 17,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 18,
+      "index": 7,
+      "tick": 17,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 20,
+      "index": 0,
+      "tick": 19,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 20,
+      "index": 1,
+      "tick": 19,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 20,
+      "index": 2,
+      "tick": 19,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 20,
+      "index": 3,
+      "tick": 19,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 20,
+      "index": 4,
+      "tick": 19,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 20,
+      "index": 5,
+      "tick": 19,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 20,
+      "index": 6,
+      "tick": 19,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 20,
+      "index": 7,
+      "tick": 19,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 22,
+      "index": 0,
+      "tick": 21,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 22,
+      "index": 1,
+      "tick": 21,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 22,
+      "index": 2,
+      "tick": 21,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 22,
+      "index": 3,
+      "tick": 21,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 22,
+      "index": 4,
+      "tick": 21,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 22,
+      "index": 5,
+      "tick": 21,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 22,
+      "index": 6,
+      "tick": 21,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 22,
+      "index": 7,
+      "tick": 21,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 24,
+      "index": 0,
+      "tick": 23,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 24,
+      "index": 1,
+      "tick": 23,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 24,
+      "index": 2,
+      "tick": 23,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 24,
+      "index": 3,
+      "tick": 23,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 24,
+      "index": 4,
+      "tick": 23,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 24,
+      "index": 5,
+      "tick": 23,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 24,
+      "index": 6,
+      "tick": 23,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 24,
+      "index": 7,
+      "tick": 23,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 26,
+      "index": 0,
+      "tick": 25,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 26,
+      "index": 1,
+      "tick": 25,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 26,
+      "index": 2,
+      "tick": 25,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 26,
+      "index": 3,
+      "tick": 25,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 26,
+      "index": 4,
+      "tick": 25,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 26,
+      "index": 5,
+      "tick": 25,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 26,
+      "index": 6,
+      "tick": 25,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 26,
+      "index": 7,
+      "tick": 25,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 28,
+      "index": 0,
+      "tick": 27,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 28,
+      "index": 1,
+      "tick": 27,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 28,
+      "index": 2,
+      "tick": 27,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 28,
+      "index": 3,
+      "tick": 27,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 28,
+      "index": 4,
+      "tick": 27,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 28,
+      "index": 5,
+      "tick": 27,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 28,
+      "index": 6,
+      "tick": 27,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 28,
+      "index": 7,
+      "tick": 27,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 30,
+      "index": 0,
+      "tick": 29,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 30,
+      "index": 1,
+      "tick": 29,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 30,
+      "index": 2,
+      "tick": 29,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 30,
+      "index": 3,
+      "tick": 29,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 30,
+      "index": 4,
+      "tick": 29,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 30,
+      "index": 5,
+      "tick": 29,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 30,
+      "index": 6,
+      "tick": 29,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 30,
+      "index": 7,
+      "tick": 29,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 32,
+      "index": 0,
+      "tick": 31,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 32,
+      "index": 1,
+      "tick": 31,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 32,
+      "index": 2,
+      "tick": 31,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 32,
+      "index": 3,
+      "tick": 31,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 32,
+      "index": 4,
+      "tick": 31,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 32,
+      "index": 5,
+      "tick": 31,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 32,
+      "index": 6,
+      "tick": 31,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 32,
+      "index": 7,
+      "tick": 31,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": 34,
+      "index": 0,
+      "tick": 33,
+      "signal": {
+        "kind": "pin",
+        "id": "N1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 34,
+      "index": 1,
+      "tick": 33,
+      "signal": {
+        "kind": "pin",
+        "id": "W0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 34,
+      "index": 2,
+      "tick": 33,
+      "signal": {
+        "kind": "pin",
+        "id": "W1"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 34,
+      "index": 3,
+      "tick": 33,
+      "signal": {
+        "kind": "pin",
+        "id": "S0"
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 34,
+      "index": 4,
+      "tick": 33,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 0
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 34,
+      "index": 5,
+      "tick": 33,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 1
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 34,
+      "index": 6,
+      "tick": 33,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 2
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": 34,
+      "index": 7,
+      "tick": 33,
+      "signal": {
+        "kind": "register",
+        "id": "LB0",
+        "index": 3
+      },
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    }
+  ],
+  "diagnostics": {
+    "entries": [
+      {
+        "severity": "info",
+        "code": "MONITOR_INITIALIZED",
+        "message": "Simulation monitoring initialized",
+        "tick": 0,
+        "resource": null,
+        "phase": null,
+        "sequence": 0,
+        "action": "initialize"
+      }
+    ],
+    "dropped": 0
+  },
+  "error": null
+}
