@@ -1,0 +1,408 @@
+{
+  "format": "cfa-configuration",
+  "schemaVersion": 1,
+  "deviceId": "cfa-micro",
+  "deviceVersion": "1.0.0",
+  "routing": {
+    "enabledSwitches": [
+      "SB1.0.t1.s0",
+      "SB0.1.t3.s2",
+      "SB0.1.t0.s2",
+      "SB0.2.t0.s0"
+    ],
+    "connections": [
+      {
+        "port": "N0.read",
+        "segment": "H0.0.t0"
+      },
+      {
+        "port": "LB0.in0",
+        "segment": "H0.0.t0"
+      },
+      {
+        "port": "LB0.out0",
+        "segment": "H0.0.t1"
+      },
+      {
+        "port": "N1.data",
+        "segment": "H1.0.t1"
+      },
+      {
+        "port": "LB0.out1",
+        "segment": "V0.0.t2"
+      },
+      {
+        "port": "W0.data",
+        "segment": "V0.0.t2"
+      },
+      {
+        "port": "LB0.out2",
+        "segment": "V0.0.t3"
+      },
+      {
+        "port": "W1.data",
+        "segment": "V0.1.t3"
+      },
+      {
+        "port": "LB0.out3",
+        "segment": "V0.0.t0"
+      },
+      {
+        "port": "S0.data",
+        "segment": "H0.2.t0"
+      }
+    ]
+  },
+  "clocks": {
+    "sources": [
+      {
+        "id": "CLK0",
+        "mode": "manual",
+        "initial": 0
+      },
+      {
+        "id": "CLK1",
+        "mode": "manual",
+        "initial": 0
+      }
+    ],
+    "connections": [
+      {
+        "sink": "LB0.clock",
+        "source": "CLK0"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "LB0",
+      "config": {
+        "inputCount": 8,
+        "elements": [
+          {
+            "logic": {
+              "lut": "0x5555",
+              "outputMode": "registered",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "le:0",
+              "le:1",
+              "le:2",
+              "le:3"
+            ],
+            "reset": "input:0"
+          },
+          {
+            "logic": {
+              "lut": "0x6666",
+              "outputMode": "registered",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "le:0",
+              "le:1",
+              "le:2",
+              "le:3"
+            ],
+            "reset": "input:0"
+          },
+          {
+            "logic": {
+              "lut": "0x7878",
+              "outputMode": "registered",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "le:0",
+              "le:1",
+              "le:2",
+              "le:3"
+            ],
+            "reset": "input:0"
+          },
+          {
+            "logic": {
+              "lut": "0x7F80",
+              "outputMode": "registered",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "le:0",
+              "le:1",
+              "le:2",
+              "le:3"
+            ],
+            "reset": "input:0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LB1",
+      "config": {
+        "inputCount": 8,
+        "elements": [
+          {
+            "logic": {
+              "lut": "0x0000",
+              "outputMode": "combinational",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "Z",
+              "Z",
+              "Z",
+              "Z"
+            ],
+            "reset": "0"
+          },
+          {
+            "logic": {
+              "lut": "0x0000",
+              "outputMode": "combinational",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "Z",
+              "Z",
+              "Z",
+              "Z"
+            ],
+            "reset": "0"
+          },
+          {
+            "logic": {
+              "lut": "0x0000",
+              "outputMode": "combinational",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "Z",
+              "Z",
+              "Z",
+              "Z"
+            ],
+            "reset": "0"
+          },
+          {
+            "logic": {
+              "lut": "0x0000",
+              "outputMode": "combinational",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "Z",
+              "Z",
+              "Z",
+              "Z"
+            ],
+            "reset": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LB2",
+      "config": {
+        "inputCount": 8,
+        "elements": [
+          {
+            "logic": {
+              "lut": "0x0000",
+              "outputMode": "combinational",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "Z",
+              "Z",
+              "Z",
+              "Z"
+            ],
+            "reset": "0"
+          },
+          {
+            "logic": {
+              "lut": "0x0000",
+              "outputMode": "combinational",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "Z",
+              "Z",
+              "Z",
+              "Z"
+            ],
+            "reset": "0"
+          },
+          {
+            "logic": {
+              "lut": "0x0000",
+              "outputMode": "combinational",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "Z",
+              "Z",
+              "Z",
+              "Z"
+            ],
+            "reset": "0"
+          },
+          {
+            "logic": {
+              "lut": "0x0000",
+              "outputMode": "combinational",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "Z",
+              "Z",
+              "Z",
+              "Z"
+            ],
+            "reset": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LB3",
+      "config": {
+        "inputCount": 8,
+        "elements": [
+          {
+            "logic": {
+              "lut": "0x0000",
+              "outputMode": "combinational",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "Z",
+              "Z",
+              "Z",
+              "Z"
+            ],
+            "reset": "0"
+          },
+          {
+            "logic": {
+              "lut": "0x0000",
+              "outputMode": "combinational",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "Z",
+              "Z",
+              "Z",
+              "Z"
+            ],
+            "reset": "0"
+          },
+          {
+            "logic": {
+              "lut": "0x0000",
+              "outputMode": "combinational",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "Z",
+              "Z",
+              "Z",
+              "Z"
+            ],
+            "reset": "0"
+          },
+          {
+            "logic": {
+              "lut": "0x0000",
+              "outputMode": "combinational",
+              "clockEdge": "rising",
+              "resetValue": 0
+            },
+            "inputs": [
+              "Z",
+              "Z",
+              "Z",
+              "Z"
+            ],
+            "reset": "0"
+          }
+        ]
+      }
+    }
+  ],
+  "io": [
+    {
+      "id": "N0",
+      "config": {
+        "mode": "input",
+        "enableMode": "disabled"
+      }
+    },
+    {
+      "id": "N1",
+      "config": {
+        "mode": "output",
+        "enableMode": "always"
+      }
+    },
+    {
+      "id": "S0",
+      "config": {
+        "mode": "output",
+        "enableMode": "always"
+      }
+    },
+    {
+      "id": "S1",
+      "config": {
+        "mode": "input",
+        "enableMode": "disabled"
+      }
+    },
+    {
+      "id": "W0",
+      "config": {
+        "mode": "output",
+        "enableMode": "always"
+      }
+    },
+    {
+      "id": "W1",
+      "config": {
+        "mode": "output",
+        "enableMode": "always"
+      }
+    },
+    {
+      "id": "E0",
+      "config": {
+        "mode": "input",
+        "enableMode": "disabled"
+      }
+    },
+    {
+      "id": "E1",
+      "config": {
+        "mode": "input",
+        "enableMode": "disabled"
+      }
+    }
+  ]
+}

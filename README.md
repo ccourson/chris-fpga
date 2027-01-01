@@ -1,20 +1,30 @@
-# CFA-Micro — M07
+# CFA-Micro — M08
 
-Chris FPGA Studio's integrated simulation core: four-state signals, LUT4
-logic elements, local blocks, global routing, I/O blocks and dedicated clock
-distribution coordinated by a single headless simulation engine.
+Chris FPGA Studio's integrated FPGA simulation core with a formal, versioned
+CFA-Micro v1.0.0 hardware definition, configuration validation and portable
+JSON programming.
 
 Run `npm test` with Node.js 20 or newer. No dependency installation required.
 
-Run the bounded four-bit synchronous counter example:
+## CFA-Micro device and example
+
+- Device: [cfa-micro-v1.0.0.json](devices/cfa-micro-v1.0.0.json)
+- Counter program: [counter4-cfa-micro.json](examples/counter4-cfa-micro.json)
 
 ```bash
-node examples/counter4.js
+node examples/counter4-cfa-micro.js
 ```
 
-The example programs a complete virtual FPGA assembly with an external reset
-pin, four registered LUT elements, programmable global routing, a manual
-clock, and four output pins. It counts through sixteen states and exits.
+The counter uses actual device routing and virtual pins N0 (reset), N1 (Q0),
+W0 (Q1), W1 (Q2) and S0 (Q3). The bounded example prints 0 through 15 and
+rollover 0 before exiting. The original provisional M07 example remains
+available at `node examples/counter4.js`.
+
+For versioned devices, use `createSimulationEngine(device, config)` from
+`src/core/device-model.js`. This validates both documents before initializing
+the integrated engine.
+
+## Specifications
 
 - [M01 — Four-State Signal Library](docs/specifications/CFA-M01-SPEC-001.md)
 - [M02 — Logic Element Simulation](docs/specifications/CFA-M02-SPEC-001.md)
@@ -23,8 +33,9 @@ clock, and four output pins. It counts through sixteen states and exits.
 - [M05 — Input/Output Blocks](docs/specifications/CFA-M05-SPEC-001.md)
 - [M06 — Clock Distribution](docs/specifications/CFA-M06-SPEC-001.md)
 - [M07 — Integrated Simulation Engine](docs/specifications/CFA-M07-SPEC-001.md)
+- [M08 — Device and Configuration Validation](docs/specifications/CFA-M08-SPEC-001.md)
 - [CFA-ADR-003 revision 2](docs/architecture/CFA-ADR-003.md)
 - [CFA-ADR-004 revision 2](docs/architecture/CFA-ADR-004.md)
 
-The simulator is headless and uses bounded execution, without background
-timers or a UI. Next milestone: M08 — Device and Configuration Validation.
+This remains a headless simulator with no background timers.
+Next milestone: M09 — Diagnostics and Verification.

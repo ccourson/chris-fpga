@@ -134,6 +134,12 @@ export class SimulationEngine {
     #lastError = null;
 
     constructor(device,config,{maxDelta = 64,maxBatch = MAX_CLOCK_BATCH} = {}) {
+        // Versioned documents must pass M08's format, geometry and compatibility
+        // checks rather than silently using this low-level assembly constructor.
+        if ([device,config].some(value => value && typeof value === 'object' &&
+            ['format','schemaVersion','deviceId','deviceVersion'].some(key => Object.hasOwn(value,key)))) {
+            throw new TypeError('Use createSimulationEngine for versioned device/configuration documents');
+        }
         this.#maxDelta = boundedInteger(maxDelta,MAX_GLOBAL_DELTAS,'maxDelta');
         this.#maxBatch = boundedInteger(maxBatch,MAX_CLOCK_BATCH,'maxBatch');
         const {routing,clocks,blocks,io} = assemble(device,config,this.#maxBatch);
