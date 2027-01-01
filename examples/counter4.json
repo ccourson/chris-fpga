@@ -1,0 +1,387 @@
+{
+  "device": {
+    "routing": {
+      "segments": [
+        {
+          "id": "H0",
+          "orientation": "horizontal"
+        },
+        {
+          "id": "V0",
+          "orientation": "vertical"
+        },
+        {
+          "id": "H1",
+          "orientation": "horizontal"
+        },
+        {
+          "id": "V1",
+          "orientation": "vertical"
+        },
+        {
+          "id": "H2",
+          "orientation": "horizontal"
+        },
+        {
+          "id": "V2",
+          "orientation": "vertical"
+        },
+        {
+          "id": "H3",
+          "orientation": "horizontal"
+        },
+        {
+          "id": "V3",
+          "orientation": "vertical"
+        },
+        {
+          "id": "H4",
+          "orientation": "horizontal"
+        },
+        {
+          "id": "V4",
+          "orientation": "vertical"
+        }
+      ],
+      "switchBoxes": [
+        {
+          "id": "SB",
+          "switches": [
+            {
+              "id": "S0",
+              "a": "H0",
+              "b": "V0"
+            },
+            {
+              "id": "S1",
+              "a": "H1",
+              "b": "V1"
+            },
+            {
+              "id": "S2",
+              "a": "H2",
+              "b": "V2"
+            },
+            {
+              "id": "S3",
+              "a": "H3",
+              "b": "V3"
+            },
+            {
+              "id": "S4",
+              "a": "H4",
+              "b": "V4"
+            }
+          ]
+        }
+      ],
+      "connectionBoxes": [
+        {
+          "id": "CB",
+          "ports": [
+            {
+              "id": "ext.reset",
+              "direction": "output",
+              "segments": [
+                "H0"
+              ]
+            },
+            {
+              "id": "counter.reset",
+              "direction": "input",
+              "segments": [
+                "V0"
+              ]
+            },
+            {
+              "id": "counter.out0",
+              "direction": "output",
+              "segments": [
+                "H1"
+              ]
+            },
+            {
+              "id": "ext.q0",
+              "direction": "input",
+              "segments": [
+                "V1"
+              ]
+            },
+            {
+              "id": "counter.out1",
+              "direction": "output",
+              "segments": [
+                "H2"
+              ]
+            },
+            {
+              "id": "ext.q1",
+              "direction": "input",
+              "segments": [
+                "V2"
+              ]
+            },
+            {
+              "id": "counter.out2",
+              "direction": "output",
+              "segments": [
+                "H3"
+              ]
+            },
+            {
+              "id": "ext.q2",
+              "direction": "input",
+              "segments": [
+                "V3"
+              ]
+            },
+            {
+              "id": "counter.out3",
+              "direction": "output",
+              "segments": [
+                "H4"
+              ]
+            },
+            {
+              "id": "ext.q3",
+              "direction": "input",
+              "segments": [
+                "V4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "clocks": {
+      "sources": [
+        "C"
+      ],
+      "sinks": [
+        "counter.clock"
+      ]
+    },
+    "blocks": [
+      {
+        "id": "counter",
+        "inputs": [
+          "counter.reset"
+        ],
+        "outputs": [
+          "counter.out0",
+          "counter.out1",
+          "counter.out2",
+          "counter.out3"
+        ],
+        "clock": "counter.clock"
+      }
+    ],
+    "io": [
+      {
+        "id": "RESET",
+        "data": null,
+        "enable": null,
+        "read": "ext.reset"
+      },
+      {
+        "id": "Q0",
+        "data": "ext.q0",
+        "enable": null,
+        "read": null
+      },
+      {
+        "id": "Q1",
+        "data": "ext.q1",
+        "enable": null,
+        "read": null
+      },
+      {
+        "id": "Q2",
+        "data": "ext.q2",
+        "enable": null,
+        "read": null
+      },
+      {
+        "id": "Q3",
+        "data": "ext.q3",
+        "enable": null,
+        "read": null
+      }
+    ]
+  },
+  "config": {
+    "routing": {
+      "enabledSwitches": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "connections": [
+        {
+          "port": "ext.reset",
+          "segment": "H0"
+        },
+        {
+          "port": "counter.reset",
+          "segment": "V0"
+        },
+        {
+          "port": "counter.out0",
+          "segment": "H1"
+        },
+        {
+          "port": "ext.q0",
+          "segment": "V1"
+        },
+        {
+          "port": "counter.out1",
+          "segment": "H2"
+        },
+        {
+          "port": "ext.q1",
+          "segment": "V2"
+        },
+        {
+          "port": "counter.out2",
+          "segment": "H3"
+        },
+        {
+          "port": "ext.q2",
+          "segment": "V3"
+        },
+        {
+          "port": "counter.out3",
+          "segment": "H4"
+        },
+        {
+          "port": "ext.q3",
+          "segment": "V4"
+        }
+      ]
+    },
+    "clocks": {
+      "sources": [
+        {
+          "id": "C",
+          "mode": "manual",
+          "initial": 0
+        }
+      ],
+      "connections": [
+        {
+          "sink": "counter.clock",
+          "source": "C"
+        }
+      ]
+    },
+    "blocks": [
+      {
+        "id": "counter",
+        "config": {
+          "inputCount": 1,
+          "elements": [
+            {
+              "logic": {
+                "lut": "0x5555",
+                "outputMode": "registered",
+                "clockEdge": "rising",
+                "resetValue": 0
+              },
+              "inputs": [
+                "le:0",
+                "le:1",
+                "le:2",
+                "le:3"
+              ],
+              "reset": "input:0"
+            },
+            {
+              "logic": {
+                "lut": "0x6666",
+                "outputMode": "registered",
+                "clockEdge": "rising",
+                "resetValue": 0
+              },
+              "inputs": [
+                "le:0",
+                "le:1",
+                "le:2",
+                "le:3"
+              ],
+              "reset": "input:0"
+            },
+            {
+              "logic": {
+                "lut": "0x7878",
+                "outputMode": "registered",
+                "clockEdge": "rising",
+                "resetValue": 0
+              },
+              "inputs": [
+                "le:0",
+                "le:1",
+                "le:2",
+                "le:3"
+              ],
+              "reset": "input:0"
+            },
+            {
+              "logic": {
+                "lut": "0x7F80",
+                "outputMode": "registered",
+                "clockEdge": "rising",
+                "resetValue": 0
+              },
+              "inputs": [
+                "le:0",
+                "le:1",
+                "le:2",
+                "le:3"
+              ],
+              "reset": "input:0"
+            }
+          ]
+        }
+      }
+    ],
+    "io": [
+      {
+        "id": "RESET",
+        "config": {
+          "mode": "input",
+          "enableMode": "always"
+        }
+      },
+      {
+        "id": "Q0",
+        "config": {
+          "mode": "output",
+          "enableMode": "always"
+        }
+      },
+      {
+        "id": "Q1",
+        "config": {
+          "mode": "output",
+          "enableMode": "always"
+        }
+      },
+      {
+        "id": "Q2",
+        "config": {
+          "mode": "output",
+          "enableMode": "always"
+        }
+      },
+      {
+        "id": "Q3",
+        "config": {
+          "mode": "output",
+          "enableMode": "always"
+        }
+      }
+    ]
+  }
+}
