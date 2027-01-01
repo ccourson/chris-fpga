@@ -1,4 +1,4 @@
-# Chris FPGA Studio — M10
+# Chris FPGA Studio — M11
 
 Chris FPGA Studio's integrated FPGA simulation core with a formal, versioned
 CFA-Micro v1.0.0 hardware definition, configuration validation and portable
@@ -14,8 +14,9 @@ From the repository root:
 python3 -m http.server 8000
 ```
 
-Open **http://localhost:8000/** in Chrome. The formal counter is preloaded
-and the simulator starts stopped at tick zero. Drive counter reset N0 to 1,
+Open **http://localhost:8000/** in Chrome. The simulator starts stopped at
+tick zero, restoring the last locally autosaved project or loading the formal
+counter on first launch. Select **Load counter** to restore the example. Drive counter reset N0 to 1,
 Pulse CLK0, then drive N0 to 0. Use **Pulse** for manual counting or **Run /
 Stop** for bounded automatic ticks. The browser interface uses a dedicated
 module Web Worker and requires no backend or installation.
@@ -24,6 +25,16 @@ Select a logic element to inspect its live LUT inputs, routes and lookup
 address. Toggle any of the 16 truth-table bits, type a hexadecimal or decimal
 value, or choose a logic-function preset. Changes remain a draft until Apply
 config is selected. Use Discard to restore active programming.
+
+## Projects
+
+Use **New** for a blank FPGA, **Open JSON** to load an exported project, and
+**Save JSON** for a portable `.cfa.json` design. Edit the project name and
+expand Project details for author and description. Successfully applied
+programming and committed metadata are automatically saved in the current
+browser origin; runtime state and unapplied drafts are not. Stop and Apply
+or Discard before switching projects or exporting. Export separate JSON files
+to retain multiple projects or move them between devices.
 
 ## CFA-Micro device and example
 
@@ -67,8 +78,9 @@ diagnostics and bounded traces, or `runVerification` from
 - [M08 — Device and Configuration Validation](docs/specifications/CFA-M08-SPEC-001.md)
 - [M09 — Diagnostics and Verification](docs/specifications/CFA-M09-SPEC-001.md)
 - [M10 — Browser User Interface](docs/specifications/CFA-M10-SPEC-001.md)
+- [M11 — Project Persistence](docs/specifications/CFA-M11-SPEC-001.md)
 - [CFA-ADR-003 revision 2](docs/architecture/CFA-ADR-003.md)
 - [CFA-ADR-004 revision 2](docs/architecture/CFA-ADR-004.md)
 
 The simulation core remains headless; automatic workbench execution uses
-cancellable one-tick requests. Next milestone: M11 — Project Persistence.
+cancellable one-tick requests. Next milestone: M12 — Portable C++ FPGA Engine.

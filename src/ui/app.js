@@ -2,6 +2,7 @@ import { RunLoop } from './run-loop.js';
 import { renderFabric,renderWaveform,signalText,selectorLabel } from './renderers.js';
 import { defaultTrace } from './trace-defaults.js';
 import { createLUTEditor } from './lut-editor.js';
+import { createProject,newProject,counterProject,parseProjectJSON,serializeProjectJSON,projectFilename,readAutosave,writeAutosave,MAX_PROJECT_BYTES } from './project.js';
 
 const $=id=>document.getElementById(id);
 const clone=value=>structuredClone(value);
@@ -9,6 +10,9 @@ const choice=(value,label=value)=>({value:String(value),label:String(label)});
 const signalChoices=[choice(0,'0 — LOW'),choice(1,'1 — HIGH'),choice(2,'X — Unknown'),choice(3,'Z — High impedance')];
 let device,activeConfig,draft,state,diagnostics,trace,definition,lutEditor;
 let ready=false,busy=false,dirty=false,fatal=false,pending=null,requestID=0;
+let project,counterConfig,projectLoading=false,projectBackedUp=false;
+// Access localStorage only inside the persistence helpers' try/catch boundaries.
+const storage={getItem:key=>window.localStorage.getItem(key),setItem:(key,value)=>window.localStorage.setItem(key,value)};
 const COMMAND_TIMEOUT_MS=15000;
 let selection={type:'le',id:'LB0',index:0};
 const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
@@ -41,7 +45,7 @@ const loop=new RunLoop({tick:()=>command('runTick',{clock:$('clock-select').valu
 
 function clockSource(){return activeConfig?.clocks.sources.find(c=>c.id===$('clock-select').value);}
 function updateControls(){
-    const locked=!ready||fatal||busy||loop.active||loop.pending;
+    const locked=!ready||fatal||busy||projectLoading||loop.active||loop.pending;
     const unavailable=locked||dirty;
     for(const id of ['run','step','reset','verify','reset-high','reset-low','trace-add','trace-clear','trace-default'])$(id).disabled=unavailable;
     $('pulse').disabled=unavailable||clockSource()?.mode!=='manual';
@@ -50,13 +54,15 @@ function updateControls(){
     $('discard-config').disabled=locked||!dirty;
     $('clock-select').disabled=unavailable;
     $('trace-select').disabled=unavailable;
+    for(const id of ['project-name','project-author','project-description'])$(id).disabled=unavailable;
+    for(const id of ['project-new','project-open','project-save','project-counter','project-file'])$(id).disabled=unavailable;
     $('resource-type').disabled=!ready||fatal;
     $('resource-select').disabled=!ready||fatal;
     for(const el of document.querySelectorAll('[data-config]'))el.disabled=locked||el.dataset.invalid==='true';
     for(const el of document.querySelectorAll('[data-stimulus]'))el.disabled=unavailable;
     $('draft-state').textContent=dirty?'Draft — apply or discard':'Active configuration';
     const status=$('status');
-    let mode=fatal||state?.settled===false?'error':loop.active?'running':loop.pending?'stopping':busy?'working':ready?'stopped':'loading';
+    let mode=fatal||state?.settled===false?'error':loop.active?'running':loop.pending?'stopping':busy||projectLoading?'working':ready?'stopped':'loading';
     if(loop.active&&!fatal)mode='running';
     status.dataset.mode=mode;status.textContent=mode;
 }
@@ -73,10 +79,36 @@ function populateClocks(){
 function changed(){
     dirty=true;lutEditor?.refreshTable();notice('Configuration draft changed. Stop and apply it to initialize a new simulation.');updateControls();
 }
+function renderProject(){
+    $('project-name').value=project.metadata.name;
+    $('project-author').value=project.metadata.author;
+    $('project-description').value=project.metadata.description;
+}
+function storageStatus(message,error=null){
+    const el=$('project-storage');el.textContent=message;el.dataset.kind=error?'error':'success';el.title=error??'';
+}
+function persistProject(){
+    projectBackedUp=false;
+    const result=writeAutosave(device,storage,project);projectBackedUp=result.ok;
+    storageStatus(result.ok?'Autosaved locally':'Autosave unavailable · save JSON',result.error);
+}
+function saveMetadata(){
+    if(!project||busy||projectLoading||dirty||loop.active||loop.pending||fatal)return;
+    try{
+        const candidate=createProject(device,project.configuration,{name:$('project-name').value,
+            author:$('project-author').value,description:$('project-description').value});
+        if(JSON.stringify(candidate.metadata)!==JSON.stringify(project.metadata)){project=candidate;persistProject();}
+        renderProject();
+    }catch(error){renderProject();notice(error.message,'error');}
+}
+function clearVerification(){
+    const el=$('verification');el.className='verification';
+    const text=document.createElement('span');text.className='subtle';text.textContent='Counter verification not run';el.replaceChildren(text);
+}
 function fulfill(result){
     if(result.state){state=result.state;diagnostics=result.diagnostics;trace=result.trace;}
     if(result.config){
-        activeConfig=clone(result.config);draft=clone(result.config);dirty=false;ready=true;
+        activeConfig=clone(result.config);draft=clone(result.config);dirty=false;ready=true;clearVerification();
         populateClocks();renderResourceOptions();renderInspector();
     }
     if(result.verification){
@@ -92,15 +124,24 @@ function fulfill(result){
     }
     if(state)renderState();
 }
-async function command(type,data={}){
+async function command(type,data={},options={}){
     if(busy)throw new Error('Workbench is busy');
     busy=true;updateControls();
     try{
         const result=await send(type,data);
+        if(result.ok&&result.config){
+            project=createProject(device,result.config,(options.projectCandidate??project).metadata);
+            renderProject();
+            if(options.autosave!==false)persistProject();
+        }
         fulfill(result);
         if(!result.ok)throw new Error(result.error.message);
+        if(type==='openProject'){
+            $('clock-select').value='CLK0';
+            notice('Opened '+project.metadata.name+'. Simulation initialized at tick 0.','success');
+        }
         if(type==='apply')notice('Configuration validated and activated. Simulation reset to tick 0.','success');
-        if(type==='reset')notice('Simulation reset. Registers initialize to X; assert the hardware reset pin and pulse the clock.');
+        if(type==='reset')notice('Simulation reset. Registers initialize to X; use the configured hardware reset and clock if needed.');
         if(type==='stimulus')notice('');
         return result;
     }catch(error){notice(error.message,'error');throw error;}
@@ -321,6 +362,48 @@ function renderState(){
         (trace.samples.length>48?' · latest 48 shown':'');
     renderDiagnostics();updateControls();
 }
+function canReplaceProject(){return ready&&!busy&&!dirty&&!fatal&&!projectLoading&&!loop.active&&!loop.pending;}
+function confirmReplace(){
+    return window.confirm('Replace the current project? Browser autosave retains only one project. Save JSON first if you want to keep a separate copy.');
+}
+async function activateProject(candidate){
+    await command('openProject',{config:candidate.configuration},{projectCandidate:candidate});
+}
+function replaceProject(candidate){
+    if(!canReplaceProject()||!confirmReplace())return;
+    void activateProject(candidate).catch(()=>{});
+}
+$('project-new').addEventListener('click',()=>{if(canReplaceProject())replaceProject(newProject(device));});
+$('project-counter').addEventListener('click',()=>{if(canReplaceProject())replaceProject(counterProject(device,counterConfig));});
+$('project-open').addEventListener('click',()=>{if(canReplaceProject())$('project-file').click();});
+$('project-file').addEventListener('change',async()=>{
+    const input=$('project-file'),file=input.files?.[0];input.value='';
+    if(!file||!canReplaceProject())return;
+    projectLoading=true;updateControls();
+    try{
+        if(file.size>MAX_PROJECT_BYTES)throw new Error('Project file exceeds the 1 MiB limit');
+        const candidate=parseProjectJSON(device,await file.text());
+        if(fatal||!confirmReplace())return;
+        await activateProject(candidate);
+    }catch(error){notice('Cannot open project: '+error.message,'error');}
+    finally{projectLoading=false;updateControls();}
+});
+$('project-save').addEventListener('click',()=>{
+    if(!canReplaceProject())return;
+    try{
+        const text=serializeProjectJSON(device,project),url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+        const link=document.createElement('a');link.href=url;link.download=projectFilename(project);
+        document.body.append(link);
+        try{link.click();}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+        // A browser download request is not a guarantee that the file was kept.
+        notice('Project JSON download requested. Confirm the file was saved.','success');
+    }catch(error){notice('Cannot export project: '+error.message,'error');}
+});
+for(const id of ['project-name','project-author','project-description'])$(id).addEventListener('change',saveMetadata);
+window.addEventListener('beforeunload',event=>{
+    const metadataEditing=project&&['name','author','description'].some(field=>$('project-'+field).value.trim()!==project.metadata[field]);
+    if(dirty||metadataEditing||(project&&!projectBackedUp)){event.preventDefault();event.returnValue='';}
+});
 $('run').addEventListener('click',()=>{notice('');loop.start();});
 $('stop').addEventListener('click',()=>loop.stop());
 $('step').addEventListener('click',()=>safe('step'));
@@ -354,12 +437,21 @@ $('trace-default').addEventListener('click',()=>safe('trace',{selectors:defaultT
 async function json(url){const response=await fetch(url);if(!response.ok)throw new Error('Unable to load '+url);return response.json();}
 async function initialize(){
     try{
-        [device,draft,definition]=await Promise.all([json('./devices/cfa-micro-v1.0.0.json'),json('./examples/counter4-cfa-micro.json'),json('./examples/counter4-verification.json')]);
+        [device,counterConfig,definition]=await Promise.all([json('./devices/cfa-micro-v1.0.0.json'),json('./examples/counter4-cfa-micro.json'),json('./examples/counter4-verification.json')]);
         $('device-name').textContent='CFA-Micro v'+device.version;
         $('resource-count').textContent=device.blocks.length+' logic blocks · '+device.blocks.reduce((n,b)=>n+b.outputs.length,0)+' LEs · '+device.routing.segments.length+' segments';
         populateSelect($('trace-select'),allTraceSelectors().map(s=>choice(JSON.stringify(s),selectorLabel(s))));
-        await command('initialize',{device,config:draft});
-        notice('Counter ready, stopped at tick 0. Set N0 to 1, Pulse, then N0 to 0 to release reset.');
+        const restored=readAutosave(device,storage);
+        const candidate=restored.project??counterProject(device,counterConfig);
+        if(restored.project){projectBackedUp=true;}
+        await command('initialize',{device,config:candidate.configuration},{projectCandidate:candidate,autosave:!restored.project&&!restored.error});
+        if(restored.error){
+            storageStatus('Autosave not restored · save JSON',restored.error);
+            notice('Could not restore browser autosave. The counter was loaded instead; existing stored data was not overwritten. '+restored.error,'error');
+        }else if(restored.project){
+            storageStatus('Restored from browser autosave');
+            notice('Restored '+project.metadata.name+'. Simulation initialized at tick 0.','success');
+        }else notice('Counter ready, stopped at tick 0. Set N0 to 1, Pulse, then N0 to 0 to release reset.');
     }catch(error){fatal=true;notice('Unable to start: '+error.message+'. Serve the repository over HTTP and reload.','error');updateControls();}
 }
 initialize();

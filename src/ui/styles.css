@@ -33,3 +33,18 @@
 .lut-cell[data-invalid="true"]{opacity:.45}
 .lut-cell:focus-visible{outline:2px solid #e5f2ff;outline-offset:2px;z-index:2}
 .lut-table-status{min-height:2.8em;margin-bottom:0}
+
+.project-panel{margin-bottom:10px;padding:9px 12px}
+.project-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.project-identity{display:flex;align-items:center;gap:8px;flex:1;min-width:210px;flex-wrap:wrap}
+.project-identity label,.project-fields label{font-size:11px;color:var(--muted)}
+.project-identity input{flex:1;min-width:130px;max-width:320px;font-weight:650}
+.project-actions{flex-wrap:wrap}
+#project-storage{overflow-wrap:anywhere}
+#project-storage[data-kind=error]{color:var(--warn)}
+.project-details{margin-top:6px;color:var(--muted);font-size:11px}
+.project-details summary{cursor:pointer;width:max-content}
+.project-fields{display:grid;grid-template-columns:75px minmax(0,1fr);gap:6px;align-items:center;margin-top:8px;max-width:750px}
+.project-fields input,.project-fields textarea{color:var(--text);font:13px var(--font);width:100%;min-width:0;background:#202c39;border:1px solid #36485a;border-radius:5px;padding:6px 9px}
+.project-fields textarea{resize:vertical;min-height:46px}
+@media(max-width:760px){.project-actions button{font-size:11px;padding:4px 7px}.project-identity{width:100%}.project-identity input{max-width:none}.project-toolbar{align-items:flex-start}}

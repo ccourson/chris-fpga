@@ -35,6 +35,7 @@ export class WorkbenchWorker {
                 if(!this.#monitor)throw new Error('Workbench is not initialized');
                 switch(type){
                     case 'apply':this.#install(this.#device,message.config,this.#trace);break;
+                    case 'openProject':this.#install(this.#device,message.config);break;
                     case 'step':this.#monitor.step();break;
                     case 'pulse':{
                         const source=this.#clock(message.clock);
@@ -59,7 +60,7 @@ export class WorkbenchWorker {
                 }
             }
             return {ok:true,...this.#snapshot(),verification,
-                config:message.type==='initialize'||message.type==='apply'?this.#config:undefined};
+                config:['initialize','apply','openProject'].includes(message.type)?this.#config:undefined};
         }catch(error){
             return {ok:false,error:{message:error.message,code:error.code??error.diagnostic?.code??'WORKBENCH_ERROR',
                 diagnostic:error.diagnostic??null},...this.#snapshot()};

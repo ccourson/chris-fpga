@@ -13,6 +13,19 @@
     <div class="header-state"><span class="status" id="status" role="status">Loading</span><span class="tick">Tick <strong id="tick">—</strong></span></div>
   </header>
   <main>
+    <section class="project-panel panel" aria-label="Project controls">
+      <div class="project-toolbar">
+        <div class="project-identity"><label for="project-name">Project</label><input id="project-name" type="text" maxlength="100" disabled><span id="project-storage" class="subtle" role="status">Loading project…</span></div>
+        <div class="control-group project-actions">
+          <button id="project-new" disabled>New</button><button id="project-open" disabled>Open JSON</button><button id="project-save" disabled>Save JSON</button><button id="project-counter" disabled>Load counter</button>
+          <input type="file" id="project-file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <details class="project-details"><summary>Project details</summary><div class="project-fields">
+        <label for="project-author">Author</label><input id="project-author" type="text" maxlength="100" disabled>
+        <label for="project-description">Description</label><textarea id="project-description" rows="2" maxlength="2000" disabled></textarea>
+      </div></details>
+    </section>
     <section class="toolbar" aria-label="Simulation controls">
       <div class="control-group">
         <button id="run" class="primary" disabled><span aria-hidden="true">▶</span> Run</button>
@@ -36,7 +49,7 @@
       <section class="panel fabric-panel" aria-labelledby="fabric-title">
         <div class="panel-head"><div><h2 id="fabric-title">FPGA fabric</h2><span id="resource-count" class="subtle"></span></div><div class="legend" aria-label="Signal legend"><span class="value s0">0</span><span class="value s1">1</span><span class="value s2">X</span><span class="value s3">Z</span></div></div>
         <div class="fabric-view" id="fabric" aria-label="FPGA fabric visualization"></div>
-        <div class="pins-head"><h3>Perimeter I/O</h3><div class="quick-reset"><span class="subtle">Counter reset (N0)</span><button id="reset-high" data-stimulus disabled>1</button><button id="reset-low" data-stimulus disabled>0</button></div></div>
+        <div class="pins-head"><h3>Perimeter I/O</h3><div class="quick-reset"><span class="subtle">N0 drive</span><button id="reset-high" data-stimulus disabled>1</button><button id="reset-low" data-stimulus disabled>0</button></div></div>
         <div id="pins" class="pin-grid"></div>
       </section>
       <aside class="panel inspector-panel" aria-labelledby="inspector-title">
