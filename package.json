@@ -1,1 +1,1 @@
-{"name":"cfa-micro","version":"0.11.0","private":true,"type":"module","scripts":{"test":"node --test"}}
+{"name":"cfa-micro","version":"0.12.0","private":true,"type":"module","scripts":{"test":"node --test","test:native":"node --test tests/native/native.test.js"}}
