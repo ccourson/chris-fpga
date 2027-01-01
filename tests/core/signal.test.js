@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import * as s from '../../src/core/signal.js';
+const values=[0,1,2,3];
+const tables={and:['0000','0122','0222','0222'],or:['0122','1111','2122','2122'],xor:['0122','1022','2222','2222'],nand:['1111','1022','1222','1222'],nor:['1022','0000','2022','2022'],xnor:['1022','0122','2222','2222']};
+for(const [name,table] of Object.entries(tables)) test(name,()=>{for(const a of values) for(const b of values) assert.equal(s[name](a,b),Number(table[a][b]));});
+test('not and conversions',()=>{for(const a of values){assert.equal(s.not(a),[1,0,2,2][a]);assert.equal(s.fromString(s.toString(a)),a);}});
+test('resolution',()=>{const t=['0220','2121','2222','0123'];assert.equal(s.resolve([]),3);for(const a of values)for(const b of values){assert.equal(s.resolve([a,b]),Number(t[a][b]));for(const c of values){const expected=s.resolve([a,b,c]);for(const p of [[a,c,b],[b,a,c],[b,c,a],[c,a,b],[c,b,a]])assert.equal(s.resolve(p),expected);}}});
+test('edges',()=>{for(const a of values)for(const b of values){assert.equal(s.risingEdge(a,b),a===0&&b===1);assert.equal(s.fallingEdge(a,b),a===1&&b===0);}});
+test('mux',()=>{const t=['0000111122222222','0122012201220122','0222212222222222','0222212222222222'];for(const c of values)for(const a of values)for(const b of values)assert.equal(s.mux(c,a,b),Number(t[c][a*4+b]));});
+test('triState',()=>{const t=['3022','3122','3222','3333'];for(const a of values)for(const b of values)assert.equal(s.triState(a,b),Number(t[a][b]));});
+test('invalid inputs',()=>{for(const v of [-1,4,NaN,0.5,'0',null,undefined]){assert.equal(s.isValid(v),false);assert.throws(()=>s.not(v));assert.throws(()=>s.resolve([v]));assert.throws(()=>s.toString(v));for(const name of [...Object.keys(tables),'risingEdge','fallingEdge','triState']){assert.throws(()=>s[name](v,0));assert.throws(()=>s[name](0,v));}for(const args of [[v,0,0],[0,v,0],[0,0,v]])assert.throws(()=>s.mux(...args));}assert.throws(()=>s.fromString('bad'));});
